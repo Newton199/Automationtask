@@ -1,0 +1,147 @@
+{
+  "users": {
+    "validUser": {
+      "title": "Mr",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "password": "SecurePass123!",
+      "birthDate": "01/01/1990"
+    },
+    "adminUser": {
+      "email": "admin@prestashop.com",
+      "password": "admin123"
+    }
+  },
+  "addresses": {
+    "usAddress": {
+      "firstName": "John",
+      "lastName": "Smith",
+      "address1": "123 Main Street",
+      "address2": "Apartment 4B",
+      "city": "New York",
+      "state": "New York",
+      "postcode": "10001",
+      "country": "United States",
+      "phone": "+1-212-555-0123"
+    },
+    "ukAddress": {
+      "firstName": "William",
+      "lastName": "Johnson",
+      "address1": "456 Oxford Street",
+      "address2": "Floor 2",
+      "city": "London",
+      "state": "",
+      "postcode": "W1C 1JN",
+      "country": "United Kingdom",
+      "phone": "+44-20-7946-0958"
+    },
+    "frenchAddress": {
+      "firstName": "Pierre",
+      "lastName": "Martin",
+      "address1": "789 Champs-Élysées",
+      "address2": "",
+      "city": "Paris",
+      "state": "",
+      "postcode": "75008",
+      "country": "France",
+      "phone": "+33-1-42-65-05-05"
+    }
+  },
+  "products": {
+    "searchTerms": [
+      "t-shirt",
+      "mug",
+      "notebook",
+      "poster",
+      "cushion",
+      "sweater"
+    ],
+    "invalidSearchTerms": [
+      "",
+      "@#$%",
+      "<script>alert('test')</script>",
+      "zyxwvutsrqponmlkjihgfedcba123456789"
+    ]
+  },
+  "validation": {
+    "invalidEmails": [
+      "invalid-email",
+      "test@",
+      "@domain.com",
+      "test..test@domain.com",
+      "test@domain",
+      "test.domain.com"
+    ],
+    "weakPasswords": [
+      "123",
+      "password",
+      "abc",
+      "12345",
+      "qwerty"
+    ],
+    "strongPasswords": [
+      "SecurePass123!",
+      "MyStr0ng@Password",
+      "T3st!ng#2024",
+      "Complex&Pass1"
+    ],
+    "invalidNames": [
+      "John123",
+      "Jane@Doe",
+      "Test#User",
+      "User$Name",
+      "Name%Invalid"
+    ],
+    "xssPayloads": [
+      "<script>alert('XSS')</script>",
+      "javascript:alert('XSS')",
+      "<img src=\"x\" onerror=\"alert('XSS')\">",
+      "<svg onload=\"alert('XSS')\">"
+    ],
+    "sqlInjectionPayloads": [
+      "'; DROP TABLE users; --",
+      "' OR '1'='1",
+      "'; INSERT INTO users VALUES ('hacker'); --",
+      "' UNION SELECT * FROM users --"
+    ]
+  },
+  "testConfig": {
+    "defaultTimeout": 10000,
+    "longTimeout": 30000,
+    "shortTimeout": 5000,
+    "retryAttempts": 3,
+    "waitBetweenRetries": 1000
+  },
+  "environment": {
+    "baseUrl": "https://demo.prestashop.com/#/en/front",
+    "apiUrl": "https://demo.prestashop.com/api",
+    "supportedBrowsers": [
+      "chrome",
+      "firefox",
+      "edge"
+    ],
+    "testEnvironments": [
+      "development",
+      "staging",
+      "production"
+    ]
+  },
+  "errorMessages": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email format",
+    "invalidPassword": "Password must contain at least 8 characters",
+    "authenticationFailed": "Authentication failed",
+    "outOfStock": "Product is out of stock",
+    "cartEmpty": "Your cart is empty"
+  },
+  "selectors": {
+    "common": {
+      "loader": ".loader",
+      "errorAlert": ".alert.alert-danger",
+      "successAlert": ".alert.alert-success",
+      "modal": ".modal",
+      "closeModal": ".modal .close"
+    }
+  }
+}
