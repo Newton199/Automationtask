@@ -1,6 +1,9 @@
 // Import commands.js using ES2015 syntax:
 import './commands'
 
+// Import cypress-xpath for XPath support
+require('cypress-xpath')
+
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 
@@ -32,10 +35,6 @@ beforeEach(() => {
   // Clear cookies and local storage before each test
   cy.clearCookies()
   cy.clearLocalStorage()
-  
-  // Visit the base URL and wait for page load
-  cy.visit('/')
-  cy.waitForPageLoad()
 })
 
 // After each test

@@ -1,14 +1,14 @@
-const { defineConfig } = require('cypress')
+const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://demo.prestashop.com/#/en/front',
+    baseUrl: 'https://demo.prestashop.com',
     viewportWidth: 1280,
     viewportHeight: 720,
-    defaultCommandTimeout: 10000,
-    pageLoadTimeout: 30000,
-    requestTimeout: 15000,
-    responseTimeout: 15000,
+    defaultCommandTimeout: 20000,
+    pageLoadTimeout: 60000,
+    requestTimeout: 30000,
+    responseTimeout: 30000,
     video: true,
     screenshotOnRunFailure: true,
     chromeWebSecurity: false,
@@ -28,37 +28,44 @@ module.exports = defineConfig({
     },
     
     setupNodeEvents(on, config) {
-      // implement node event listeners here
       on('task', {
         log(message) {
-          console.log(message)
-          return null
+          console.log(message);
+          return null;
         },
-      })
+      });
     },
     
     env: {
-      // Environment variables for test data
       testUser: {
-        email: 'test.user@example.com',
+        email: `testuser${Date.now()}@example.com`,
         password: 'Test123!',
         firstName: 'John',
         lastName: 'Doe'
+      },
+      guestUser: {
+        email: `guest${Date.now()}@example.com`,
+        firstName: 'Guest',
+        lastName: 'User'
+      },
+      addressInfo: {
+        address: '123 Test Street',
+        city: 'Test City',
+        postalCode: '12345',
+        country: 'United States'
       }
     }
   },
   
-  // Global settings
   retries: {
-    runMode: 2,
+    runMode: 3,
     openMode: 0
   },
   
-  // Component testing (if needed)
   component: {
     devServer: {
       framework: 'vue',
       bundler: 'webpack',
     },
   },
-})
+});

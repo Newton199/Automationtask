@@ -12,7 +12,41 @@ Cypress.Commands.add('generateRandomEmail', () => {
 // Command to wait for page load
 Cypress.Commands.add('waitForPageLoad', () => {
   cy.get('body').should('be.visible')
-  cy.wait(2000) // Allow for dynamic content to load
+  // Wait for PrestaShop specific elements to load
+  cy.get('.page-loading', { timeout: 1000 }).should('not.exist')
+  cy.wait(3000) // Allow for dynamic content to load
+})
+
+// Command to handle PrestaShop demo site loading
+Cypress.Commands.add('waitForPrestaShop', () => {
+  cy.get('body').should('be.visible')
+  // Handle the "shop is on its way" message
+  cy.get('body').then($body => {
+    if ($body.text().includes('shop is on its way')) {
+      cy.wait(10000) // Wait for shop to be ready
+      cy.reload()
+    }
+  })
+  cy.wait(2000)
+})
+
+// Command to handle cookie consent for PrestaShop
+Cypress.Commands.add('handleCookieConsent', () => {
+  cy.get('body').then($body => {
+    const cookieSelectors = [
+      '[id*="cookie"] button',
+      '.cookie-consent button',
+      '.gdpr button',
+      'button[onclick*="cookie"]'
+    ]
+    
+    cookieSelectors.forEach(selector => {
+      if ($body.find(selector).length > 0) {
+        cy.get(selector).contains(/accept|ok|agree/i).click({ force: true })
+        return false // Break the loop
+      }
+    })
+  })
 })
 
 // Command to handle dynamic waits

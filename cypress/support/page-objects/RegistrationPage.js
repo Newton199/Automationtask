@@ -3,13 +3,13 @@ class RegistrationPage {
     // CSS Selectors
     this.selectors = {
       // Personal Information
-      socialTitleMr: 'input#field-id_gender-1',
-      socialTitleMrs: 'input#field-id_gender-2',
-      firstNameInput: '#field-firstname',
-      lastNameInput: '#field-lastname',
-      emailInput: '#field-email',
-      passwordInput: '#field-password',
-      birthDateInput: '#field-birthday',
+      socialTitleMr: 'input[name="id_gender"][value="1"]',
+      socialTitleMrs: 'input[name="id_gender"][value="2"]',
+      firstNameInput: 'input[name="firstname"]',
+      lastNameInput: 'input[name="lastname"]',
+      emailInput: 'input[name="email"]',
+      passwordInput: 'input[name="password"]',
+      birthDateInput: 'input[name="birthday"]',
       
       // Options
       receiveOffersCheckbox: 'input[name="optin"]',
@@ -18,7 +18,7 @@ class RegistrationPage {
       newsletterCheckbox: 'input[name="newsletter"]',
       
       // Submit
-      saveButton: '#customer-form .btn.btn-primary',
+      saveButton: 'button[type="submit"]',
       submitButton: 'button[data-link-action="save-customer"]',
       
       // Navigation
@@ -33,11 +33,11 @@ class RegistrationPage {
       customerForm: '#customer-form',
       
       // Fallback selectors
-      firstNameInputAlt: 'input[name="firstname"]',
-      lastNameInputAlt: 'input[name="lastname"]',
-      emailInputAlt: 'input[type="email"]',
-      passwordInputAlt: 'input[type="password"]',
-      saveButtonAlt: 'button[type="submit"]'
+      firstNameInputAlt: '#field-firstname',
+      lastNameInputAlt: '#field-lastname',
+      emailInputAlt: '#field-email',
+      passwordInputAlt: '#field-password',
+      saveButtonAlt: '#customer-form .btn.btn-primary'
     }
     
     // XPath Selectors
